@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit user</title>
+</head>
+<body>
+
+<h1>Edit user</h1>
+
+<form th:action="@{/admin/edit(id=${user.id})}" method="post" th:object="${user}">
+    <p>Name: <input type="text" th:field="*{name}"/></p>
+    <p>Last Name: <input type="text" th:field="*{lastName}"/></p>
+    <p>Age: <input type="number" th:field="*{age}"/></p>
+    <p>UserName: <input type="text" th:field="*{username}"/></p>
+    <p>Password: <input type="text" th:field="*{password}"placeholder="Leave blank to keep unchanged"/> </p>
+    <button type="submit">Update</button>
+
+    <p>Roles:</p>
+    <div th:each="role : ${allRoles}">
+        <label>
+            <input type="checkbox" name="roles" th:value="${role.id}"th:checked="${user.roles.contains(role)}"/>
+            <span th:text="${role.name}">ROLE_NAME</span>
+        </label>
+    </div>
+</form>
+
+
+
+<br>
+<a th:href="@{/admin}">Cancel</a>
+
+</body>
+</html>

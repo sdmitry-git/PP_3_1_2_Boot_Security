@@ -6,6 +6,21 @@
 <body>
 <h1>User, welcome spring boot security page!</h1>
 
+<p>ID: <span th:text="${user.id}">1</span></p>
+<p>Name: <span th:text="${user.name}">Name</span></p>
+<p>LastName: <span th:text="${user.lastName}">Last Name</span></p>
+<p>Age: <span th:text="${user.age}">0</span></p>
+<p>UserName: <span th:text="${user.username}">userName</span></p>
+
+<p>Roles: </p>
+<ul>
+    <li th:each="role : ${user.roles}" th:text="${role.name}">ROLE</li>
+</ul>
+
+<br>
+<form th:action="@{/logout}" method="post">
+    <button type="submit">Logout</button>
+</form>
 
 </body>
 </html>
