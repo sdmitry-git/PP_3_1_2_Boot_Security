@@ -3,9 +3,22 @@ package ru.kata.spring.boot_security.demo.model;
 import jakarta.persistence.*;
 import org.springframework.security.core.GrantedAuthority;
 
+import java.util.Objects;
+
 @Entity
 @Table(name = "roles")
 public class Role implements GrantedAuthority {
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Role role)) return false;
+        return id == role.id;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(id);
+    }
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

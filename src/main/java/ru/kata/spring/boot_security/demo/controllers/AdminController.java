@@ -3,9 +3,9 @@ package ru.kata.spring.boot_security.demo.controllers;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
-import ru.kata.spring.boot_security.demo.dao.RoleRepository;
 import ru.kata.spring.boot_security.demo.model.Role;
 import ru.kata.spring.boot_security.demo.model.User;
+import ru.kata.spring.boot_security.demo.services.RoleService;
 import ru.kata.spring.boot_security.demo.services.UserService;
 
 import java.util.HashSet;
@@ -16,11 +16,11 @@ import java.util.Set;
 @RequestMapping("/admin")
 public class AdminController {
     private final UserService userService;
-    private final RoleRepository roleRepository;
+    private final RoleService roleService;
 
-    public AdminController(UserService userService, RoleRepository roleRepository) {
+    public AdminController(UserService userService, RoleService roleService) {
         this.userService = userService;
-        this.roleRepository = roleRepository;
+        this.roleService = roleService;
     }
 
     @GetMapping
@@ -32,7 +32,7 @@ public class AdminController {
     @GetMapping("/new")
     public String newUser(Model model) {
         model.addAttribute("user", new User());
-        model.addAttribute("allRoles", roleRepository.findAll());
+        model.addAttribute("allRoles", roleService.findAll());
         return "admin/new";
     }
 
@@ -46,7 +46,7 @@ public class AdminController {
     public String create(@ModelAttribute("user") User user,
                          @RequestParam(value = "roles", required = false)List<Long>roleIds) {
         if (roleIds != null) {
-            Set<Role> selectedRoles = new HashSet<>(roleRepository.findAllById(roleIds));
+            Set<Role> selectedRoles = new HashSet<>(roleService.findAllById(roleIds));
             user.setRoles(selectedRoles);
         }
         userService.save(user);
@@ -56,7 +56,7 @@ public class AdminController {
     @GetMapping("/edit")
     public String edit(@RequestParam("id") int id, Model model) {
         model.addAttribute("user", userService.show(id));
-        model.addAttribute("allRoles", roleRepository.findAll());
+        model.addAttribute("allRoles", roleService.findAll());
         return "admin/edit";
     }
 
@@ -64,7 +64,7 @@ public class AdminController {
     public String update(@RequestParam("id") int id, @ModelAttribute("user") User user,
                          @RequestParam(value = "roles",required = false)List<Long>roleIds) {
         if (roleIds !=null) {
-            Set<Role> selectedRoles = new HashSet<>(roleRepository.findAllById(roleIds));
+            Set<Role> selectedRoles = new HashSet<>(roleService.findAllById(roleIds));
             user.setRoles(selectedRoles);
         }
         userService.update(id, user);

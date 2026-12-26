@@ -20,11 +20,13 @@ public class UserServiceImpl implements UserService {
 
 
     @Override
+    @Transactional(readOnly = true)
     public List<User> index() {
         return userRepository.findAllWithRoles();
     }
 
     @Override
+    @Transactional(readOnly = true)
     public User show(int id) {
         return userRepository.findByIdWithRoles((long) id);
     }
@@ -47,8 +49,10 @@ public class UserServiceImpl implements UserService {
 
         userUpdate.setRoles(updateUser.getRoles());
 
-        if(updateUser.getPassword() != null && !updateUser.getPassword().isEmpty()) {
-            userUpdate.setPassword(passwordEncoder.encode(updateUser.getPassword()));
+        String newPassword = updateUser.getPassword();
+        if(newPassword != null && !newPassword.isEmpty()
+                && !passwordEncoder.matches(newPassword, userUpdate.getPassword())) {
+            userUpdate.setPassword(passwordEncoder.encode(newPassword));
         }
         userRepository.save(userUpdate);
     }
